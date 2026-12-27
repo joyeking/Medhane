@@ -11,6 +11,7 @@ const ok = (m) => console.log('  ok    ' + m);
 // Collect every id per page so anchor links can be verified
 const ids = {};
 const links = {};
+const spriteIds = new Map();
 for (const p of pages) {
   const html = readFileSync(resolve(root, p), 'utf8');
   ids[p] = new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
@@ -23,6 +24,7 @@ for (const p of pages) {
   for (const raw of links[p]) {
     if (seen.has(raw)) continue;
     seen.add(raw);
+    if (raw === '#') { fail(`${p} -> empty # link`); continue; }
     if (/^(https?:|mailto:|tel:|data:|#|javascript:)/.test(raw)) continue;
 
     const [file, hash] = raw.split('#');
@@ -33,10 +35,17 @@ for (const p of pages) {
       if (targetPage && !ids[targetPage].has(hash)) {
         fail(`${p} -> ${raw} (anchor #${hash} not found in ${targetPage})`);
       }
+      if (file.endsWith('.svg')) {
+        if (!spriteIds.has(target)) {
+          const sprite = readFileSync(target, 'utf8');
+          spriteIds.set(target, new Set([...sprite.matchAll(/<symbol\b[^>]*\sid="([^"]+)"/g)].map((m) => m[1])));
+        }
+        if (!spriteIds.get(target).has(hash)) fail(`${p} -> ${raw} (SVG symbol not found)`);
+      }
     }
   }
 }
-if (!problems) ok('every local href/src and cross-page anchor resolves');
+if (!problems) ok('every local href/src, cross-page anchor and SVG symbol resolves');
 
 console.log('\n== Same-page anchors ==');
 for (const p of pages) {

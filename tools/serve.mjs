@@ -35,5 +35,5 @@ createServer(async (req, res) => {
     res.end('404 Not Found: ' + url);
   }
 }).listen(port, '127.0.0.1', () => {
-  console.log(`Yetsom preview -> http://127.0.0.1:${port}/`);
+  console.log(`Medhane preview -> http://127.0.0.1:${port}/`);
 });

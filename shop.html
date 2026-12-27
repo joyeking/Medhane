@@ -9,12 +9,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/app.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2318092e'/%3E%3Ctext x='16' y='22' font-family='Arial,sans-serif' font-size='15' font-weight='bold' fill='%23a78bf5' text-anchor='middle'%3EMD%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23143d32'/%3E%3Ctext x='16' y='22' font-family='Arial,sans-serif' font-size='15' font-weight='bold' fill='%23b7d59f' text-anchor='middle'%3EMD%3C/text%3E%3C/svg%3E">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="nav" data-nav data-open="false">
+<header class="nav">
   <a class="nav__brand" href="index.html">
     <span class="nav__mark" aria-hidden="true">MD</span>
     Medhane
@@ -27,9 +27,6 @@
     <a href="faq.html">FAQ</a>
   </nav>
   <a class="nav__cta" href="#catalogue">See the 9</a>
-  <button class="nav__burger" type="button" data-nav-burger aria-expanded="false" aria-label="Menu">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-  </button>
 </header>
 
 <main id="main">
@@ -42,15 +39,16 @@
             <a href="index.html">Home</a> <span aria-hidden="true">/</span> <span>Shop</span>
           </nav>
           <h1 class="d1">Nine pouches. One month each.</h1>
-          <p class="lede mt-s">Every pouch is a 28-day supply dosed per day, not per kilo sold.
-            Return the jar for a refill credit. Free delivery in Addis over ETB 500.</p>
+          <p class="lede mt-s">Explore the proposed range, compare ingredients, and build a sample bag.</p>
+          <div class="actions mt-s">
+            <a class="btn btn--ghost btn--sm" href="#bag">View sample bag <span class="chip" aria-live="polite" data-bag-count hidden></span></a>
+          </div>
         </div>
         <div>
           <dl class="meta">
             <div class="meta__row"><dt>Shown</dt><dd><b data-filter-count>9</b> blends</dd></div>
             <div class="meta__row"><dt>Supply</dt><dd>28 days per pouch, or 28 sachets</dd></div>
-            <div class="meta__row"><dt>Delivery</dt><dd>48h nationwide from Addis</dd></div>
-            <div class="meta__row"><dt>Refill</dt><dd>Return the jar, get ETB 60 credit</dd></div>
+            <div class="meta__row"><dt>Preview</dt><dd>Sample prices · No orders or payments</dd></div>
           </dl>
         </div>
       </div>
@@ -74,7 +72,7 @@
         <p class="eyebrow">Refill pouches available on every line</p>
         <label style="display:flex;align-items:center;gap:9px;font-size:13px;font-weight:600;color:var(--ink-70)">
           Sort
-          <select data-sort style="font:inherit;font-size:13px;font-weight:700;padding:9px 14px;border-radius:999px;border:1.5px solid rgb(24 9 46 /.14);background:#fff;color:var(--ink);cursor:pointer">
+          <select data-sort style="font:inherit;font-size:13px;font-weight:700;padding:9px 14px;border-radius:999px;border:1.5px solid rgb(20 61 50 /.14);background:#fff;color:var(--ink);cursor:pointer">
             <option value="az">Name, A–Z</option>
             <option value="za">Name, Z–A</option>
           </select>
@@ -84,7 +82,7 @@
       <div class="grid" id="catalogue">
 
         <article class="card" data-tags="stomach" data-name="buna-halwo" style="--t1:#fdf0d6;--t2:#f0b03c" data-reveal>
-          <div class="card__top"><span class="card__glyph" aria-hidden="true">☕🍯</span><span class="card__badge">Bestseller</span></div>
+          <div class="card__top"><span class="card__glyph" aria-hidden="true"><svg viewBox="0 0 240 220" aria-hidden="true"><use href="assets/rituals.svg#jebena"/></svg></span><span class="card__badge">Coffee + honey</span></div>
           <div class="card__body">
             <h3 class="card__name">Buna &amp; Halwo</h3>
             <p class="card__latin">Coffee + wild honey + timat</p>
@@ -99,13 +97,13 @@
         </article>
 
         <article class="card" data-tags="stomach" data-name="zinjible-feto" style="--t1:#fdf0d6;--t2:#e0a52f" data-reveal>
-          <div class="card__top"><span class="card__glyph" aria-hidden="true">🫚🌾</span><span class="card__badge">For acid</span></div>
+          <div class="card__top"><span class="card__glyph" aria-hidden="true"><svg viewBox="0 0 240 220" aria-hidden="true"><use href="assets/rituals.svg#ginger"/></svg></span><span class="card__badge">Root + seed</span></div>
           <div class="card__body">
             <h3 class="card__name">Zinjible &amp; Feto</h3>
             <p class="card__latin">Ginger rhizome + cress seed</p>
             <p class="card__use"><b>For an acidic stomach.</b> Chewed together in Ethiopian practice
               for stomach disorders. Carminative and anti-nausea. No caffeine.</p>
-            <div class="tags"><span class="chip chip--lav">Stomach</span><span class="chip">30 servings</span></div>
+            <div class="tags"><span class="chip chip--fern">Stomach</span><span class="chip">30 servings</span></div>
             <div class="card__foot">
               <span class="price">ETB 225</span>
               <button class="btn btn--sm" type="button" data-add="zinjible-feto"><span data-add-label>Add to bag</span></button>
@@ -113,14 +111,14 @@
           </div>
         </article>
 
-        <article class="card" data-tags="stomach" data-name="tenadam-halwo" style="--t1:#e9e6f7;--t2:#7c73bd" data-reveal>
-          <div class="card__top"><span class="card__glyph" aria-hidden="true">🌿🍯</span><span class="card__badge">Bitters</span></div>
+        <article class="card" data-tags="stomach" data-name="tenadam-halwo" style="--t1:#e7edd8;--t2:#789665" data-reveal>
+          <div class="card__top"><span class="card__glyph" aria-hidden="true"><svg viewBox="0 0 240 220" aria-hidden="true"><use href="assets/rituals.svg#honey"/></svg></span><span class="card__badge">Bitters</span></div>
           <div class="card__body">
             <h3 class="card__name">Tenadam &amp; Halwo</h3>
             <p class="card__latin">Ruta leaf juice + honey</p>
             <p class="card__use"><b>For stomach pain.</b> Crushed tenadam leaf juice mixed with
               water or honey, taken orally. The coffee-house bitter.</p>
-            <div class="tags"><span class="chip chip--lav">Stomach</span><span class="chip chip--ink">Not for pregnancy</span></div>
+            <div class="tags"><span class="chip chip--fern">Stomach</span><span class="chip chip--ink">Not for pregnancy</span></div>
             <div class="card__foot">
               <span class="price">ETB 255</span>
               <button class="btn btn--sm" type="button" data-add="tenadam-halwo"><span data-add-label>Add to bag</span></button>
@@ -128,8 +126,8 @@
           </div>
         </article>
 
-        <article class="card" data-tags="stomach" data-name="dokuma-abalo" style="--t1:#e2e9f2;--t2:#4a6b96" data-reveal>
-          <div class="card__top"><span class="card__glyph" aria-hidden="true">🔬</span><span class="card__badge">Lab-validated</span></div>
+        <article class="card" data-tags="stomach" data-name="dokuma-abalo" style="--t1:#e2eee8;--t2:#527d72" data-reveal>
+          <div class="card__top"><span class="card__glyph" aria-hidden="true"><svg viewBox="0 0 240 220" aria-hidden="true"><use href="assets/rituals.svg#bark"/></svg></span><span class="card__badge">Botanical blend</span></div>
           <div class="card__body">
             <h3 class="card__name">Dokuma &amp; Abalo</h3>
             <p class="card__latin">Syzygium leaf + abalo fruit powder</p>
@@ -144,7 +142,7 @@
         </article>
 
         <article class="card" data-tags="nutrition" data-name="teff-shiferaw" style="--t1:#f6e3d8;--t2:#a9603a" data-reveal>
-          <div class="card__top"><span class="card__glyph" aria-hidden="true">🌾🌱</span><span class="card__badge">Best seller</span></div>
+          <div class="card__top"><span class="card__glyph" aria-hidden="true"><svg viewBox="0 0 240 220" aria-hidden="true"><use href="assets/rituals.svg#teff"/></svg></span><span class="card__badge">Grain + leaf</span></div>
           <div class="card__body">
             <h3 class="card__name">Teff &amp; Shiferaw</h3>
             <p class="card__latin">Whole teff + moringa leaf + sesame</p>
@@ -159,7 +157,7 @@
         </article>
 
         <article class="card" data-tags="nutrition" data-name="shiferaw-tikur" style="--t1:#e2f1e7;--t2:#4e9b6b" data-reveal>
-          <div class="card__top"><span class="card__glyph" aria-hidden="true">🌱⚫</span><span class="card__badge">For sport</span></div>
+          <div class="card__top"><span class="card__glyph" aria-hidden="true"><svg viewBox="0 0 240 220" aria-hidden="true"><use href="assets/rituals.svg#moringa"/></svg></span><span class="card__badge">Leaf + seed</span></div>
           <div class="card__body">
             <h3 class="card__name">Shiferaw &amp; Tikur Azmud</h3>
             <p class="card__latin">Moringa leaf + black seed</p>
@@ -173,14 +171,14 @@
           </div>
         </article>
 
-        <article class="card" data-tags="bitters nutrition" data-name="gesho-besso" style="--t1:#efe4fa;--t2:#a78bf5" data-reveal>
-          <div class="card__top"><span class="card__glyph" aria-hidden="true">🌿🌾</span><span class="card__badge">Bitter</span></div>
+        <article class="card" data-tags="bitters nutrition" data-name="gesho-besso" style="--t1:#eef1d5;--t2:#b7d59f" data-reveal>
+          <div class="card__top"><span class="card__glyph" aria-hidden="true"><svg viewBox="0 0 240 220" aria-hidden="true"><use href="assets/rituals.svg#gesho"/></svg></span><span class="card__badge">Bitter</span></div>
           <div class="card__body">
             <h3 class="card__name">Gesho &amp; Besso</h3>
             <p class="card__latin">Gesho leaf &amp; stem + roasted barley</p>
             <p class="card__use"><b>For appetite and heaviness.</b> 70.5% carb, 25.6% fibre,
               8.5% protein. Anti-biofilm activity up to 99.9% against three bacteria in vitro.</p>
-            <div class="tags"><span class="chip chip--lav">Bitters</span><span class="chip">30 servings</span></div>
+            <div class="tags"><span class="chip chip--fern">Bitters</span><span class="chip">30 servings</span></div>
             <div class="card__foot">
               <span class="price">ETB 265</span>
               <button class="btn btn--sm" type="button" data-add="gesho-besso"><span data-add-label>Add to bag</span></button>
@@ -189,13 +187,13 @@
         </article>
 
         <article class="card" data-tags="bitters" data-name="masos-arit" style="--t1:#e2f0e6;--t2:#4f8a5d" data-reveal>
-          <div class="card__top"><span class="card__glyph" aria-hidden="true">🍃🌾</span><span class="card__badge">Bitter + aromatic</span></div>
+          <div class="card__top"><span class="card__glyph" aria-hidden="true"><svg viewBox="0 0 240 220" aria-hidden="true"><use href="assets/rituals.svg#leaf"/></svg></span><span class="card__badge">Bitter + aromatic</span></div>
           <div class="card__body">
             <h3 class="card__name">Masos &amp; Arit</h3>
             <p class="card__latin">Vernonia leaf + artemisia + bisana</p>
             <p class="card__use"><b>For fever, cough and worms.</b> Masos alone carries 90 recorded
               therapeutic uses; bisana carries 128, the most of any Ethiopian plant.</p>
-            <div class="tags"><span class="chip chip--lav">Bitters</span><span class="chip chip--ink">Not for pregnancy</span></div>
+            <div class="tags"><span class="chip chip--fern">Bitters</span><span class="chip chip--ink">Not for pregnancy</span></div>
             <div class="card__foot">
               <span class="price">ETB 270</span>
               <button class="btn btn--sm" type="button" data-add="masos-arit"><span data-add-label>Add to bag</span></button>
@@ -203,8 +201,8 @@
           </div>
         </article>
 
-        <article class="card" data-tags="snack nutrition" data-name="kolo-shiferaw" style="--t1:#efe4fa;--t2:#7a5af0" data-reveal>
-          <div class="card__top"><span class="card__glyph" aria-hidden="true">🥜</span><span class="card__badge">Snack</span></div>
+        <article class="card" data-tags="snack nutrition" data-name="kolo-shiferaw" style="--t1:#eef1d5;--t2:#52885e" data-reveal>
+          <div class="card__top"><span class="card__glyph" aria-hidden="true"><svg viewBox="0 0 240 220" aria-hidden="true"><use href="assets/rituals.svg#grain"/></svg></span><span class="card__badge">Snack</span></div>
           <div class="card__body">
             <h3 class="card__name">Kolo &amp; Shiferaw</h3>
             <p class="card__latin">Roasted teff &amp; barley + moringa</p>
@@ -220,21 +218,26 @@
 
       </div>
 
-      <p class="callout mt-l" hidden data-filter-empty style="background:var(--lav-wash);border-color:#d9cdf7">
+      <p class="callout mt-l" hidden data-filter-empty style="background:var(--fern-wash);border-color:#bdd2ad">
         Nothing in that group yet. <a href="blends.html">See all combinations</a>.
       </p>
+      <section class="band band--card sample-bag mt-l" id="bag" aria-labelledby="bag-title">
+        <h2 class="d3" id="bag-title" tabindex="-1">Your sample bag</h2>
+        <p class="lede mt-s">This preview saves your selections in this browser tab. No order is placed.</p>
+        <p class="mt-s" data-bag-empty>Your bag is empty. <a href="#catalogue">Browse the blends</a>.</p>
+        <ul class="sample-bag__items mt-s" data-bag-items aria-label="Selected blends" hidden></ul>
+        <p class="sr" data-bag-status role="status"></p>
+      </section>
 
       <!-- Membership band -->
       <div class="band band--ink mt-l">
         <div class="split">
           <div class="split__copy">
-            <span class="chip chip--lav">አባላት — the standing order</span>
-            <h2 class="d3 mt-s">Build your ritual, delivered monthly.</h2>
-            <p class="lede mt-s">Pick three pouches, we rotate them, and the refill credit applies
-              automatically. Cancel whenever. Tell us what you're actually trying to fix and we'll
-              tell you if you need two pouches instead of three — or none.</p>
+            <span class="chip chip--fern">አባላት — the standing order</span>
+            <h2 class="d3 mt-s">A monthly rotation.</h2>
+            <p class="lede mt-s">The proposed plan pairs three pouches with a jar-return credit. Add it to the sample bag to see how it would be listed.</p>
             <div class="actions mt-m">
-              <button class="btn btn--lav" type="button" data-add="ritual-plan"><span data-add-label>Start the ritual</span> · ETB 690/mo</button>
+              <button class="btn btn--fern" type="button" data-add="ritual-plan" data-bag-label="Monthly ritual plan"><span data-add-label>Add to sample bag</span> · ETB 690/mo</button>
               <a class="btn btn--ghost" style="color:#fff;border-color:#fff" href="blends.html">Compare the pouches</a>
             </div>
           </div>
@@ -254,9 +257,8 @@
       <div class="bento bento--thirds mt-m">
         <div class="panel-card">
           <span class="eyebrow">Delivery</span>
-          <h3 class="d4">48h inside Addis</h3>
-          <p>Same city, next day. Nationwide 2–4 working days. Free over ETB 500. International
-            shipping is calculated at checkout and is not included in the membership price.</p>
+          <h3 class="d4">Proposed delivery</h3>
+          <p>The concept starts with Addis Ababa. Delivery areas and rates are pending confirmation.</p>
         </div>
         <div class="panel-card">
           <span class="eyebrow">Refills</span>
@@ -268,7 +270,7 @@
           <span class="eyebrow">Before you buy</span>
           <h3 class="d4">Check the cautions</h3>
           <p>Ginger, gesho, tenadam, artemisia and moringa all have real cautions, and four of the
-            nine blends are not suitable in pregnancy. Read them before the <a href="faq.html" style="text-decoration:underline">safety notes</a>.</p>
+            nine blends are not suitable in pregnancy. See the <a href="faq.html" style="text-decoration:underline">safety notes</a>.</p>
         </div>
       </div>
 
@@ -282,58 +284,31 @@
     <div class="footer__card">
       <div class="footer__top">
         <div>
-          <p class="footer__logo">Medhane<span>.</span><small>መዳሓን · MD</small></p>
-          <p class="lede mt-s">Ethiopian herbals and nutrition, measured properly. Packed in
-            Addis Ababa, tested every batch.</p>
+          <p class="footer__logo">Medhane<span>.</span><small lang="am">መዳሓን</small></p>
+          <p class="lede mt-s">An Ethiopian pantry of herbs, grains, and everyday pairings.</p>
         </div>
         <div class="footer__cols">
           <div>
-            <h3>Product</h3>
+            <h3>Explore</h3>
             <ul>
+              <li><a href="shop.html">Shop the range</a></li>
               <li><a href="blends.html">All blends</a></li>
-              <li><a href="shop.html">Shop</a></li>
-              <li><a href="herbs.html">Herb library</a></li>
+              <li><a href="index.html#rituals">Four small rituals</a></li>
             </ul>
           </div>
           <div>
             <h3>Learn</h3>
             <ul>
-              <li><a href="blends.html">Combinations</a></li>
-              <li><a href="faq.html">Safety notes</a></li>
-              <li><a href="faq.html">Interactions</a></li>
-            </ul>
-          </div>
-          <div>
-            <h3>Company</h3>
-            <ul>
+              <li><a href="herbs.html">Herb library</a></li>
               <li><a href="story.html">Our story</a></li>
-              <li><a href="story.html">Batch testing</a></li>
-              <li><a href="#">Contact</a></li>
-            </ul>
-          </div>
-          <div>
-            <h3>Your region</h3>
-            <ul>
-              <li><a href="#">Ethiopia</a></li>
-              <li><a href="#">Kenya</a></li>
-              <li><a href="#">United Kingdom</a></li>
+              <li><a href="faq.html">Safety &amp; FAQ</a></li>
             </ul>
           </div>
         </div>
-      </div>
-      <div class="footer__mid">
-        <div class="callout callout--info" style="flex:1 1 340px">
-          <span class="callout__icon" aria-hidden="true">ℹ</span>
-          <div><p>Traditional remedies packed as foods and supplements. Not a substitute for
-            medical diagnosis or treatment.</p></div>
-        </div>
-        <a class="btn" href="blends.html">See the combinations <span class="arw" aria-hidden="true">&rarr;</span></a>
       </div>
       <div class="footer__legal">
-        <span>© <span data-year>2026</span> Medhane Nutrition. Packed in Addis Ababa.</span>
-        <nav aria-label="Legal">
-          <a href="#">Privacy</a><a href="#">Terms</a><a href="#">Cookie policy</a><a href="#">Accessibility</a>
-        </nav>
+        <span>© <span data-year>2026</span> Medhane Nutrition</span>
+        <span>Storefront concept · <a href="faq.html">Not medical advice</a></span>
       </div>
     </div>
   </div>

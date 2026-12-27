@@ -7,30 +7,17 @@
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* --- Mobile navigation ------------------------------------------------ */
-  const nav = document.querySelector('[data-nav]');
-  if (nav) {
-    const burger = nav.querySelector('[data-nav-burger]');
-    burger?.addEventListener('click', () => {
-      const open = nav.dataset.open === 'true';
-      nav.dataset.open = String(!open);
-      burger.setAttribute('aria-expanded', String(!open));
-    });
-    nav.addEventListener('click', (e) => {
-      if (e.target.closest('.nav__links a, .nav__cta')) nav.dataset.open = 'false';
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') nav.dataset.open = 'false';
-    });
-  }
 
-  /* --- Segment tabs (Home: how it works / Shop: view) -------------------- */
+  /* --- Blend family tabs -------------------- */
   document.querySelectorAll('[data-segment]').forEach((seg) => {
     const buttons = [...seg.querySelectorAll('button[role="tab"]')];
     const scope = document.getElementById(seg.dataset.segment);
 
     const select = (btn) => {
-      buttons.forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
+      buttons.forEach((b) => {
+        b.setAttribute('aria-selected', String(b === btn));
+        b.tabIndex = b === btn ? 0 : -1;
+      });
       if (!scope) return;
       scope.querySelectorAll('[data-panel]').forEach((panel) => {
         panel.hidden = panel.dataset.panel !== btn.dataset.tab;
@@ -57,52 +44,21 @@
       select(buttons[next]);
     });
 
+    const revealLinkedPanel = () => {
+      const target = document.getElementById(location.hash.slice(1));
+      const panel = target?.closest('[data-panel]');
+      if (!panel || !scope?.contains(panel)) return false;
+      const button = buttons.find((tab) => tab.dataset.tab === panel.dataset.panel);
+      if (!button) return false;
+      select(button);
+      target.scrollIntoView({ block: 'start', behavior: 'instant' });
+      return true;
+    };
     const initial = buttons.find((b) => b.getAttribute('aria-selected') === 'true') || buttons[0];
-    if (initial) select(initial);
+    if (!revealLinkedPanel() && initial) select(initial);
+    window.addEventListener('hashchange', revealLinkedPanel);
   });
 
-  /* --- Stat block switcher ---------------------------------------------- */
-  const statList = document.querySelector('[data-stat-list]');
-  if (statList) {
-    const panel = document.getElementById(statList.dataset.statList);
-    const buttons = [...statList.querySelectorAll('button')];
-
-    const select = (btn) => {
-      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-      if (!panel) return;
-      panel.querySelectorAll('[data-stat-panel]').forEach((p) => {
-        p.hidden = p.dataset.statPanel !== btn.dataset.stat;
-      });
-    };
-
-    statList.addEventListener('click', (e) => {
-      const btn = e.target.closest('button');
-      if (btn) select(btn);
-    });
-
-    // Roll the numeral when a stat is selected
-    const roll = (el) => {
-      const target = Number(el.dataset.count);
-      if (!Number.isFinite(target)) return;
-      if (reduceMotion) { el.textContent = el.dataset.suffix ? target + el.dataset.suffix : String(target); return; }
-      const dur = 900;
-      const start = performance.now();
-      const step = (now) => {
-        const p = Math.min(1, (now - start) / dur);
-        const eased = 1 - Math.pow(1 - p, 3);
-        el.textContent = Math.round(target * eased) + (el.dataset.suffix || '');
-        if (p < 1) requestAnimationFrame(step);
-      };
-      requestAnimationFrame(step);
-    };
-
-    const initial = buttons.find((b) => b.getAttribute('aria-pressed') === 'true') || buttons[0];
-    if (initial) {
-      select(initial);
-      const n = panel?.querySelector('[data-stat-panel]:not([hidden]) .numeral');
-      if (n) roll(n);
-    }
-  }
 
   /* --- Catalogue filters ------------------------------------------------ */
   const filters = document.querySelector('[data-filters]');
@@ -148,66 +104,113 @@
     });
   }
 
-  /* --- Bag counter (demo only, held in sessionStorage) ------------------ */
+  /* --- Sample bag (held in sessionStorage) ------------------------------- */
   const BAG_KEY = 'medhane.bag';
   const readBag = () => {
-    try { return JSON.parse(sessionStorage.getItem(BAG_KEY)) || {}; } catch { return {}; }
+    try {
+      const items = JSON.parse(sessionStorage.getItem(BAG_KEY)) || {};
+      return new Map(Object.entries(items).filter(([, quantity]) => Number.isSafeInteger(quantity) && quantity > 0));
+    } catch {
+      return new Map();
+    }
   };
-  const writeBag = (bag) => {
-    try { sessionStorage.setItem(BAG_KEY, JSON.stringify(bag)); } catch { /* private mode */ }
+  let bag = readBag();
+  const bagItems = document.querySelector('[data-bag-items]');
+  const bagEmpty = document.querySelector('[data-bag-empty]');
+  const bagStatus = document.querySelector('[data-bag-status]');
+  const bagCount = document.querySelector('[data-bag-count]');
+  const bagProducts = new Map(
+    [...document.querySelectorAll('[data-add]')].map((button) => [
+      button.dataset.add,
+      button.dataset.bagLabel || button.closest('article')?.querySelector('.card__name')?.textContent.trim()
+    ])
+  );
+  const bagFeedback = new WeakMap();
+  const saveBag = () => {
+    try { sessionStorage.setItem(BAG_KEY, JSON.stringify(Object.fromEntries(bag))); } catch { /* private mode */ }
   };
-
   const paintBag = () => {
-    const total = Object.values(readBag()).reduce((a, b) => a + b, 0);
-    document.querySelectorAll('[data-bag-count]').forEach((el) => {
-      el.textContent = total > 99 ? '99+' : String(total);
-      el.hidden = total === 0;
-    });
+    if (!bagItems) return;
+    const selected = [...bag].filter(([id]) => bagProducts.has(id));
+    const total = selected.reduce((sum, [, quantity]) => sum + quantity, 0);
+    bagCount.textContent = total > 99 ? '99+' : String(total);
+    bagCount.hidden = total === 0;
+    bagItems.hidden = total === 0;
+    bagEmpty.hidden = total > 0;
+    bagItems.replaceChildren(...selected.map(([id, quantity]) => {
+      const item = document.createElement('li');
+      const description = document.createElement('span');
+      const remove = document.createElement('button');
+      const name = bagProducts.get(id);
+      description.textContent = `${name} × ${quantity}`;
+      remove.type = 'button';
+      remove.className = 'btn btn--ghost btn--sm';
+      remove.dataset.remove = id;
+      remove.setAttribute('aria-label', `Remove ${name}`);
+      remove.textContent = 'Remove';
+      item.append(description, remove);
+      return item;
+    }));
   };
 
-  document.addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-add]');
-    if (!btn) return;
-    e.preventDefault();
-    const bag = readBag();
-    const id = btn.dataset.add;
-    bag[id] = (bag[id] || 0) + 1;
-    writeBag(bag);
+  bagItems?.addEventListener('click', (event) => {
+    const remove = event.target.closest('[data-remove]');
+    if (!remove) return;
+    const index = [...bagItems.querySelectorAll('button')].indexOf(remove);
+    const id = remove.dataset.remove;
+    bag.delete(id);
+    saveBag();
     paintBag();
-
-    const label = btn.querySelector('[data-add-label]');
-    const original = label ? label.textContent : null;
-    if (label) label.textContent = 'Added';
-    btn.disabled = true;
-    setTimeout(() => {
-      if (label && original) label.textContent = original;
-      btn.disabled = false;
+    bagStatus.textContent = `Removed ${bagProducts.get(id)}.`;
+    const remaining = bagItems.querySelectorAll('button');
+    (remaining[index] || remaining[remaining.length - 1] || document.getElementById('bag-title')).focus();
+  });
+  document.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-add]');
+    if (!button) return;
+    event.preventDefault();
+    const id = button.dataset.add;
+    bag.set(id, (bag.get(id) || 0) + 1);
+    saveBag();
+    paintBag();
+    if (bagStatus) bagStatus.textContent = `Added ${bagProducts.get(id)}. Quantity: ${bag.get(id)}.`;
+    const label = button.querySelector('[data-add-label]');
+    if (!label) return;
+    const feedback = bagFeedback.get(label);
+    const original = feedback?.original || label.textContent;
+    clearTimeout(feedback?.timer);
+    label.textContent = 'Added';
+    const timer = setTimeout(() => {
+      label.textContent = original;
+      bagFeedback.delete(label);
     }, 1200);
+    bagFeedback.set(label, { original, timer });
   });
   paintBag();
+  window.addEventListener('pageshow', (event) => {
+    if (!event.persisted) return;
+    bag = readBag();
+    paintBag();
+  });
 
   /* --- Scroll reveal ---------------------------------------------------- */
   const revealables = document.querySelectorAll('[data-reveal]');
-  if (revealables.length) {
-    if (reduceMotion || !('IntersectionObserver' in window)) {
-      revealables.forEach((el) => el.classList.add('is-in'));
-    } else {
-      const io = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-            entry.target.classList.add('is-in');
-            io.unobserve(entry.target);
-          });
-        },
-        { rootMargin: '0px 0px -12% 0px', threshold: 0.08 }
-      );
-      revealables.forEach((el) => io.observe(el));
-    }
+  if (revealables.length && !reduceMotion && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.dataset.reveal = 'shown';
+        io.unobserve(entry.target);
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
+    revealables.forEach((el) => {
+      el.dataset.reveal = 'pending';
+      io.observe(el);
+    });
   }
 
   /* --- Count-up numerals anywhere --------------------------------------- */
-  const counters = document.querySelectorAll('[data-count]:not([data-stat-panel])');
+  const counters = document.querySelectorAll('[data-count]');
   if (counters.length) {
     const run = (el) => {
       const target = Number(el.dataset.count);
@@ -242,9 +245,100 @@
     el.textContent = String(new Date().getFullYear());
   });
 
+  /* --- Pantry ritual cards ---------------------------------------------- */
+  const ritualDetail = document.querySelector('.ritual-detail');
+  if (typeof ritualDetail?.showModal === 'function') {
+    const back = ritualDetail.querySelector('.ritual-detail__back');
+    const art = ritualDetail.querySelector('.ritual-detail__art');
+    const title = ritualDetail.querySelector('#ritual-detail-title');
+    const number = ritualDetail.querySelector('.ritual-detail__number');
+    const blend = ritualDetail.querySelector('.ritual-detail__blend');
+    const description = ritualDetail.querySelector('.ritual-detail__description');
+    const detailsLink = ritualDetail.querySelector('.ritual-detail__link');
+    const next = ritualDetail.querySelector('.ritual-detail__next');
+    const nextName = next.querySelector('.ritual-detail__next-name');
+    const status = ritualDetail.querySelector('[role="status"]');
+    const cards = [...document.querySelectorAll('.ritual-card')];
+    let triggerCard;
+    let currentIndex = 0;
+    let transition;
+
+    const changeRitualView = (update, direction = '') => {
+      if (document.startViewTransition && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+          && !location.search.includes('noanim')) {
+        const root = document.documentElement;
+        root.dataset.ritualMotion = direction;
+        const animation = document.startViewTransition(update);
+        transition = animation;
+        const reset = () => {
+          if (animation !== transition) return;
+          delete root.dataset.ritualMotion;
+          transition = null;
+        };
+        animation.finished.then(reset, reset);
+      } else {
+        update();
+      }
+    };
+
+    const renderRitual = (index) => {
+      currentIndex = index;
+      const card = cards[index];
+      const followingCard = cards[(index + 1) % cards.length];
+      const counter = card.querySelector('.ritual-card__number').textContent;
+      ritualDetail.dataset.ritualTone = card.dataset.ritualTone;
+      art.replaceChildren(card.querySelector('.ritual-art').cloneNode(true));
+      title.textContent = card.querySelector('.ritual-card__action').textContent;
+      number.textContent = `The Ethiopian pantry / ${counter} of ${String(cards.length).padStart(2, '0')}`;
+      blend.textContent = card.querySelector('.ritual-card__blend').textContent;
+      description.textContent = card.dataset.ritualCopy;
+      detailsLink.href = card.href;
+      nextName.textContent = followingCard.querySelector('.ritual-card__action').textContent;
+    };
+
+    cards.forEach((card, index) => {
+      card.addEventListener('click', (event) => {
+        if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey
+            || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        if (triggerCard) return;
+        document.querySelector('.ritual-card--active')?.classList.remove('ritual-card--active');
+        triggerCard = card;
+        card.classList.add('ritual-card--active');
+        status.textContent = '';
+        renderRitual(index);
+        changeRitualView(() => ritualDetail.showModal());
+      });
+    });
+
+    next.addEventListener('click', () => {
+      if (!triggerCard || !ritualDetail.open) return;
+      const nextIndex = (currentIndex + 1) % cards.length;
+      changeRitualView(() => {
+        renderRitual(nextIndex);
+        status.textContent = `${title.textContent}: ${blend.textContent}`;
+      }, 'next');
+    });
+
+    const closeRitual = () => {
+      if (!ritualDetail.open || !triggerCard) return;
+      const card = triggerCard;
+      changeRitualView(() => {
+        ritualDetail.close();
+        triggerCard = null;
+        card.focus({ preventScroll: true });
+      });
+    };
+    back.addEventListener('click', closeRitual);
+    ritualDetail.addEventListener('cancel', (event) => {
+      event.preventDefault();
+      closeRitual();
+    });
+  }
   /* --- Cross-page view transitions -------------------------------------- */
   if (!reduceMotion && 'startViewTransition' in document && !location.search.includes('noanim')) {
     document.addEventListener('click', (e) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       const link = e.target.closest('a[href]');
       if (!link) return;
       const href = link.getAttribute('href');

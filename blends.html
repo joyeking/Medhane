@@ -9,12 +9,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/app.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2318092e'/%3E%3Ctext x='16' y='22' font-family='Arial,sans-serif' font-size='15' font-weight='bold' fill='%23a78bf5' text-anchor='middle'%3EMD%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23143d32'/%3E%3Ctext x='16' y='22' font-family='Arial,sans-serif' font-size='15' font-weight='bold' fill='%23b7d59f' text-anchor='middle'%3EMD%3C/text%3E%3C/svg%3E">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="nav" data-nav data-open="false">
+<header class="nav">
   <a class="nav__brand" href="index.html">
     <span class="nav__mark" aria-hidden="true">MD</span>
     Medhane
@@ -27,9 +27,6 @@
     <a href="faq.html">FAQ</a>
   </nav>
   <a class="nav__cta" href="shop.html">Shop the range</a>
-  <button class="nav__burger" type="button" data-nav-burger aria-expanded="false" aria-label="Menu">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-  </button>
 </header>
 
 <main id="main">
@@ -48,9 +45,9 @@
         </div>
         <div>
           <div class="segment" role="tablist" data-segment="blend-families" aria-label="Jump to a family">
-            <button type="button" role="tab" aria-selected="true"  data-tab="stomach">Stomach</button>
-            <button type="button" role="tab" aria-selected="false" data-tab="daily">Daily</button>
-            <button type="button" role="tab" aria-selected="false" data-tab="bitters">Bitters</button>
+            <button type="button" role="tab" aria-selected="true"  data-tab="stomach" id="stomach-tab" aria-controls="stomach-panel">Stomach</button>
+            <button type="button" role="tab" aria-selected="false" data-tab="daily" id="daily-tab" aria-controls="daily-panel">Daily</button>
+            <button type="button" role="tab" aria-selected="false" data-tab="bitters" id="bitters-tab" aria-controls="bitters-panel">Bitters</button>
           </div>
         </div>
       </div>
@@ -61,10 +58,10 @@
     <div class="wrap" id="blend-families">
 
       <!-- STOMACH PANEL -->
-      <div data-panel="stomach">
+      <div id="stomach-panel" role="tabpanel" aria-labelledby="stomach-tab" data-panel="stomach">
 
         <!-- 1. Buna & Halwo -->
-        <article class="band band--peri" id="buna-halwo" style="scroll-margin-top:110px">
+        <article class="band band--mint" id="buna-halwo">
           <div class="split">
             <div class="split__copy">
               <span class="chip chip--ink">የኢትዮጵያ መጀመሪያ · the first cup</span>
@@ -92,15 +89,15 @@
               <div class="media">
                 <div class="stack">
                   <div class="stack__tile stack__tile--wide" style="--t1:#fdf0d6;--t2:#f0b03c">
-                    <span class="stack__glyph" aria-hidden="true">☕🍯</span>
+                    <span class="stack__glyph" aria-hidden="true"><svg viewBox="0 0 240 220" aria-hidden="true"><use href="assets/rituals.svg#jebena"/></svg></span>
                     <span class="stack__cap">Coffee + honey<small>Pounded, not brewed</small></span>
                   </div>
                   <div class="stack__tile" style="--t1:#e2f0e6;--t2:#6da07d">
-                    <span class="stack__glyph" aria-hidden="true">🌾</span>
+                    <span class="stack__glyph" aria-hidden="true"><svg viewBox="0 0 240 220" aria-hidden="true"><use href="assets/rituals.svg#seeds"/></svg></span>
                     <span class="stack__cap">Timat seed<small>Chewed with ginger</small></span>
                   </div>
-                  <div class="stack__tile" style="--t1:#efe4fa;--t2:#a78bf5">
-                    <span class="stack__glyph" aria-hidden="true">🫙</span>
+                  <div class="stack__tile" style="--t1:#eef1d5;--t2:#b7d59f">
+                    <span class="stack__glyph" aria-hidden="true"><svg viewBox="0 0 240 220" aria-hidden="true"><use href="assets/rituals.svg#label"/></svg></span>
                     <span class="stack__cap">One sachet<small>= one day</small></span>
                   </div>
                 </div>
@@ -114,7 +111,7 @@
         </article>
 
         <!-- 2. Zinjible & Feto -->
-        <article class="band band--wash mt-m" id="zinjible-feto" style="scroll-margin-top:110px">
+        <article class="band band--wash mt-m" id="zinjible-feto">
           <div class="split split--reverse">
             <div class="split__copy">
               <span class="chip chip--ink">ጥራት — for the sourness</span>
@@ -141,15 +138,15 @@
               <div class="media">
                 <div class="stack">
                   <div class="stack__tile stack__tile--wide" style="--t1:#fdf0d6;--t2:#e0a52f">
-                    <span class="stack__glyph" aria-hidden="true">🫚🌾</span>
+                    <span class="stack__glyph" aria-hidden="true"><svg viewBox="0 0 240 220" aria-hidden="true"><use href="assets/rituals.svg#ginger"/></svg></span>
                     <span class="stack__cap">Rhizome + seed<small>Chewed together</small></span>
                   </div>
                   <div class="stack__tile" style="--t1:#e2f1e7;--t2:#4e9b6b">
-                    <span class="stack__glyph" aria-hidden="true">🫖</span>
+                    <span class="stack__glyph" aria-hidden="true"><svg viewBox="0 0 240 220" aria-hidden="true"><use href="assets/rituals.svg#gesho"/></svg></span>
                     <span class="stack__cap">Infusion<small>Warm, not boiling</small></span>
                   </div>
-                  <div class="stack__tile" style="--t1:#e6defa;--t2:#a78bf5">
-                    <span class="stack__glyph" aria-hidden="true">⏱️</span>
+                  <div class="stack__tile" style="--t1:#dce9cf;--t2:#b7d59f">
+                    <span class="stack__glyph" aria-hidden="true"><svg viewBox="0 0 240 220" aria-hidden="true"><use href="assets/rituals.svg#label"/></svg></span>
                     <span class="stack__cap">20 min<small>Before food, not after</small></span>
                   </div>
                 </div>
@@ -162,7 +159,7 @@
         </article>
 
         <!-- 3. Tenadam & Halwo -->
-        <article class="band band--lav mt-m" id="tenadam-halwo" style="scroll-margin-top:110px">
+        <article class="band band--fern mt-m" id="tenadam-halwo">
           <div class="split">
             <div class="split__copy">
               <span class="chip chip--ink">የጨጋታ ድምስ — strong bitters</span>
@@ -188,16 +185,16 @@
             <div class="split__media">
               <div class="media">
                 <div class="stack">
-                  <div class="stack__tile stack__tile--wide" style="--t1:#e9e6f7;--t2:#7c73bd">
-                    <span class="stack__glyph" aria-hidden="true">🌿</span>
+                  <div class="stack__tile stack__tile--wide" style="--t1:#e7edd8;--t2:#789665">
+                    <span class="stack__glyph" aria-hidden="true"><svg viewBox="0 0 240 220" aria-hidden="true"><use href="assets/rituals.svg#leaf"/></svg></span>
                     <span class="stack__cap">Crushed to juice<small>Mixed with honey</small></span>
                   </div>
                   <div class="stack__tile" style="--t1:#fdf0d6;--t2:#f0b03c">
-                    <span class="stack__glyph" aria-hidden="true">🍯</span>
+                    <span class="stack__glyph" aria-hidden="true"><svg viewBox="0 0 240 220" aria-hidden="true"><use href="assets/rituals.svg#honey"/></svg></span>
                     <span class="stack__cap">Wild honey<small>The carrier</small></span>
                   </div>
-                  <div class="stack__tile" style="--t1:#efe4fa;--t2:#a78bf5">
-                    <span class="stack__glyph" aria-hidden="true">📅</span>
+                  <div class="stack__tile" style="--t1:#eef1d5;--t2:#b7d59f">
+                    <span class="stack__glyph" aria-hidden="true"><svg viewBox="0 0 240 220" aria-hidden="true"><use href="assets/rituals.svg#label"/></svg></span>
                     <span class="stack__cap">7–10 days<small>Then stop</small></span>
                   </div>
                 </div>
@@ -210,7 +207,7 @@
         </article>
 
         <!-- 4. Dokuma & Abalo -->
-        <article class="band band--wash mt-m" id="dokuma-abalo" style="scroll-margin-top:110px">
+        <article class="band band--wash mt-m" id="dokuma-abalo">
           <div class="split split--reverse">
             <div class="split__copy">
               <span class="chip chip--ink">የጉላበያ — gut hygiene</span>
@@ -237,16 +234,16 @@
             <div class="split__media">
               <div class="media">
                 <div class="stack">
-                  <div class="stack__tile stack__tile--wide" style="--t1:#e2e9f2;--t2:#4a6b96">
-                    <span class="stack__glyph" aria-hidden="true">🔬</span>
+                  <div class="stack__tile stack__tile--wide" style="--t1:#e2eee8;--t2:#527d72">
+                    <span class="stack__glyph" aria-hidden="true"><svg viewBox="0 0 240 220" aria-hidden="true"><use href="assets/rituals.svg#label"/></svg></span>
                     <span class="stack__cap">Validated in vitro<small>MIC 1.56 mg/mL vs S. aureus</small></span>
                   </div>
-                  <div class="stack__tile" style="--t1:#e2e9f2;--t2:#6d86a8">
-                    <span class="stack__glyph" aria-hidden="true">🌳</span>
+                  <div class="stack__tile" style="--t1:#e2eee8;--t2:#6e9187">
+                    <span class="stack__glyph" aria-hidden="true"><svg viewBox="0 0 240 220" aria-hidden="true"><use href="assets/rituals.svg#leaf"/></svg></span>
                     <span class="stack__cap">Dokuma<small>Syzygium leaf</small></span>
                   </div>
-                  <div class="stack__tile" style="--t1:#e8e2f0;--t2:#8f7fb0">
-                    <span class="stack__glyph" aria-hidden="true">🫐</span>
+                  <div class="stack__tile" style="--t1:#e5eddf;--t2:#7c996d">
+                    <span class="stack__glyph" aria-hidden="true"><svg viewBox="0 0 240 220" aria-hidden="true"><use href="assets/rituals.svg#bark"/></svg></span>
                     <span class="stack__cap">Abalo<small>Fruit powder, 7-day ferment</small></span>
                   </div>
                 </div>
@@ -261,10 +258,10 @@
       </div>
 
       <!-- DAILY PANEL -->
-      <div data-panel="daily" hidden>
+      <div id="daily-panel" role="tabpanel" aria-labelledby="daily-tab" data-panel="daily">
 
         <!-- 5. Teff & Shiferaw -->
-        <article class="band band--peri" id="teff-shiferaw" style="scroll-margin-top:110px">
+        <article class="band band--mint" id="teff-shiferaw">
           <div class="split">
             <div class="split__copy">
               <span class="chip chip--ink">የዕላት ደረጃ — the daily one</span>
@@ -293,15 +290,15 @@
               <div class="media">
                 <div class="stack">
                   <div class="stack__tile stack__tile--wide" style="--t1:#f6e3d8;--t2:#a9603a">
-                    <span class="stack__glyph" aria-hidden="true">🌾</span>
+                    <span class="stack__glyph" aria-hidden="true"><svg viewBox="0 0 240 220" aria-hidden="true"><use href="assets/rituals.svg#grain"/></svg></span>
                     <span class="stack__cap">Teff<small>12.8–20.99% protein</small></span>
                   </div>
                   <div class="stack__tile" style="--t1:#e2f1e7;--t2:#4e9b6b">
-                    <span class="stack__glyph" aria-hidden="true">🌱</span>
+                    <span class="stack__glyph" aria-hidden="true"><svg viewBox="0 0 240 220" aria-hidden="true"><use href="assets/rituals.svg#moringa"/></svg></span>
                     <span class="stack__cap">Moringa leaf<small>Ca 826–1530 mg/100 g</small></span>
                   </div>
-                  <div class="stack__tile" style="--t1:#efe4fa;--t2:#a78bf5">
-                    <span class="stack__glyph" aria-hidden="true">🥜</span>
+                  <div class="stack__tile" style="--t1:#eef1d5;--t2:#b7d59f">
+                    <span class="stack__glyph" aria-hidden="true"><svg viewBox="0 0 240 220" aria-hidden="true"><use href="assets/rituals.svg#seeds"/></svg></span>
                     <span class="stack__cap">Sesame<small>Ground tahini</small></span>
                   </div>
                 </div>
@@ -315,7 +312,7 @@
         </article>
 
         <!-- 6. Shiferaw & Tikur Azmud -->
-        <article class="band band--wash mt-m" id="shiferaw-tikur" style="scroll-margin-top:110px">
+        <article class="band band--wash mt-m" id="shiferaw-tikur">
           <div class="split split--reverse">
             <div class="split__copy">
               <span class="chip chip--ink">ጉርጋ — for the body</span>
@@ -342,15 +339,15 @@
               <div class="media">
                 <div class="stack">
                   <div class="stack__tile stack__tile--wide" style="--t1:#e2f1e7;--t2:#3f8659">
-                    <span class="stack__glyph" aria-hidden="true">🌱⚫</span>
+                    <span class="stack__glyph" aria-hidden="true"><svg viewBox="0 0 240 220" aria-hidden="true"><use href="assets/rituals.svg#moringa"/></svg></span>
                     <span class="stack__cap">Leaf + black seed<small>30 / 20</small></span>
                   </div>
                   <div class="stack__tile" style="--t1:#f3e3e3;--t2:#b57a7a">
-                    <span class="stack__glyph" aria-hidden="true">🌺</span>
+                    <span class="stack__glyph" aria-hidden="true"><svg viewBox="0 0 240 220" aria-hidden="true"><use href="assets/rituals.svg#flower"/></svg></span>
                     <span class="stack__cap">Hibiscus<small>For flavour</small></span>
                   </div>
-                  <div class="stack__tile" style="--t1:#efe4fa;--t2:#a78bf5">
-                    <span class="stack__glyph" aria-hidden="true">💪</span>
+                  <div class="stack__tile" style="--t1:#eef1d5;--t2:#b7d59f">
+                    <span class="stack__glyph" aria-hidden="true"><svg viewBox="0 0 240 220" aria-hidden="true"><use href="assets/rituals.svg#label"/></svg></span>
                     <span class="stack__cap">Post-training<small>Within the hour</small></span>
                   </div>
                 </div>
@@ -363,10 +360,10 @@
         </article>
 
         <!-- 7. Kolo & Shiferaw -->
-        <article class="band band--ink mt-m" id="kolo-shiferaw" style="scroll-margin-top:110px">
+        <article class="band band--ink mt-m" id="kolo-shiferaw">
           <div class="split">
             <div class="split__copy">
-              <span class="chip chip--lav">ቁልፍ — the snack</span>
+              <span class="chip chip--fern">ቁልፍ — the snack</span>
               <h2 class="d2 mt-s">Kolo &amp; Shiferaw</h2>
               <p class="lede mt-s" style="color:rgb(255 255 255/.75)"><i>Kolo</i> is the roasted
                 grain snack of the highlands — barley, sorghum or teff, roasted and eaten on the walk.
@@ -380,23 +377,23 @@
                 <div class="meta__row"><dt style="color:rgb(255 255 255/.55)">Not for</dt><dd style="color:#fff">Gluten allergy — the barley has it</dd></div>
               </dl>
               <div class="actions mt-m">
-                <button class="btn btn--lav" type="button" data-add="kolo-shiferaw"><span data-add-label>Add to bag</span> · ETB 175</button>
+                <button class="btn btn--fern" type="button" data-add="kolo-shiferaw"><span data-add-label>Add to bag</span> · ETB 175</button>
                 <a class="btn btn--ghost" style="color:#fff;border-color:#fff" href="herbs.html">Moringa facts</a>
               </div>
             </div>
             <div class="split__media">
               <div class="media">
                 <div class="stack">
-                  <div class="stack__tile stack__tile--wide" style="--t1:#efe4fa;--t2:#7a5af0">
-                    <span class="stack__glyph" aria-hidden="true">🥜</span>
+                  <div class="stack__tile stack__tile--wide" style="--t1:#eef1d5;--t2:#52885e">
+                    <span class="stack__glyph" aria-hidden="true"><svg viewBox="0 0 240 220" aria-hidden="true"><use href="assets/rituals.svg#seeds"/></svg></span>
                     <span class="stack__cap">Kolo<small>Roasted, salt, nothing else</small></span>
                   </div>
                   <div class="stack__tile" style="--t1:#f6e3d8;--t2:#a9603a">
-                    <span class="stack__glyph" aria-hidden="true">🌾</span>
+                    <span class="stack__glyph" aria-hidden="true"><svg viewBox="0 0 240 220" aria-hidden="true"><use href="assets/rituals.svg#grain"/></svg></span>
                     <span class="stack__cap">Teff + barley<small>The base</small></span>
                   </div>
                   <div class="stack__tile" style="--t1:#e2f1e7;--t2:#4e9b6b">
-                    <span class="stack__glyph" aria-hidden="true">🌱</span>
+                    <span class="stack__glyph" aria-hidden="true"><svg viewBox="0 0 240 220" aria-hidden="true"><use href="assets/rituals.svg#moringa"/></svg></span>
                     <span class="stack__cap">Moringa<small>The addition</small></span>
                   </div>
                 </div>
@@ -411,10 +408,10 @@
       </div>
 
       <!-- BITTERS PANEL -->
-      <div data-panel="bitters" hidden>
+      <div id="bitters-panel" role="tabpanel" aria-labelledby="bitters-tab" data-panel="bitters">
 
         <!-- 8. Gesho & Besso -->
-        <article class="band band--lav" id="gesho-besso" style="scroll-margin-top:110px">
+        <article class="band band--fern" id="gesho-besso">
           <div class="split">
             <div class="split__copy">
               <span class="chip chip--ink">ጨጋታ — the bitters</span>
@@ -442,15 +439,15 @@
               <div class="media">
                 <div class="stack">
                   <div class="stack__tile stack__tile--wide" style="--t1:#dff5e6;--t2:#3f8659">
-                    <span class="stack__glyph" aria-hidden="true">🌿</span>
+                    <span class="stack__glyph" aria-hidden="true"><svg viewBox="0 0 240 220" aria-hidden="true"><use href="assets/rituals.svg#leaf"/></svg></span>
                     <span class="stack__cap">Gesho<small>Shiny-leaf buckthorn</small></span>
                   </div>
-                  <div class="stack__tile" style="--t1:#efe4fa;--t2:#a78bf5">
-                    <span class="stack__glyph" aria-hidden="true">🌾</span>
+                  <div class="stack__tile" style="--t1:#eef1d5;--t2:#b7d59f">
+                    <span class="stack__glyph" aria-hidden="true"><svg viewBox="0 0 240 220" aria-hidden="true"><use href="assets/rituals.svg#grain"/></svg></span>
                     <span class="stack__cap">Besso<small>Roasted barley</small></span>
                   </div>
                   <div class="stack__tile" style="--t1:#fdf0d6;--t2:#f0b03c">
-                    <span class="stack__glyph" aria-hidden="true">🍯</span>
+                    <span class="stack__glyph" aria-hidden="true"><svg viewBox="0 0 240 220" aria-hidden="true"><use href="assets/rituals.svg#honey"/></svg></span>
                     <span class="stack__cap">Honey<small>The stabiliser</small></span>
                   </div>
                 </div>
@@ -463,7 +460,7 @@
         </article>
 
         <!-- 9. Masos & Arit -->
-        <article class="band band--wash mt-m" id="masos-arit" style="scroll-margin-top:110px">
+        <article class="band band--wash mt-m" id="masos-arit">
           <div class="split split--reverse">
             <div class="split__copy">
               <span class="chip chip--ink">ጨጋታና አሪት — bitter + aromatic</span>
@@ -490,15 +487,15 @@
               <div class="media">
                 <div class="stack">
                   <div class="stack__tile stack__tile--wide" style="--t1:#e2f0e6;--t2:#4f8a5d">
-                    <span class="stack__glyph" aria-hidden="true">🍃🌾</span>
+                    <span class="stack__glyph" aria-hidden="true"><svg viewBox="0 0 240 220" aria-hidden="true"><use href="assets/rituals.svg#leaf"/></svg></span>
                     <span class="stack__cap">Masos + artemisia<small>90 recorded uses for one</small></span>
                   </div>
                   <div class="stack__tile" style="--t1:#e4eee6;--t2:#6f9b7c">
-                    <span class="stack__glyph" aria-hidden="true">🌿</span>
+                    <span class="stack__glyph" aria-hidden="true"><svg viewBox="0 0 240 220" aria-hidden="true"><use href="assets/rituals.svg#leaf"/></svg></span>
                     <span class="stack__cap">Arit<small>Cough and fever</small></span>
                   </div>
                   <div class="stack__tile" style="--t1:#e9eddc;--t2:#87965a">
-                    <span class="stack__glyph" aria-hidden="true">🌳</span>
+                    <span class="stack__glyph" aria-hidden="true"><svg viewBox="0 0 240 220" aria-hidden="true"><use href="assets/rituals.svg#bark"/></svg></span>
                     <span class="stack__cap">Bisana bark<small>128 recorded uses</small></span>
                   </div>
                 </div>
@@ -547,58 +544,31 @@
     <div class="footer__card">
       <div class="footer__top">
         <div>
-          <p class="footer__logo">Medhane<span>.</span><small>መዳሓን · MD</small></p>
-          <p class="lede mt-s">Ethiopian herbals and nutrition, measured properly. Packed in
-            Addis Ababa, tested every batch.</p>
+          <p class="footer__logo">Medhane<span>.</span><small lang="am">መዳሓን</small></p>
+          <p class="lede mt-s">An Ethiopian pantry of herbs, grains, and everyday pairings.</p>
         </div>
         <div class="footer__cols">
           <div>
-            <h3>Product</h3>
+            <h3>Explore</h3>
             <ul>
+              <li><a href="shop.html">Shop the range</a></li>
               <li><a href="blends.html">All blends</a></li>
-              <li><a href="shop.html">Shop</a></li>
-              <li><a href="herbs.html">Herb library</a></li>
+              <li><a href="index.html#rituals">Four small rituals</a></li>
             </ul>
           </div>
           <div>
             <h3>Learn</h3>
             <ul>
-              <li><a href="blends.html">Combinations</a></li>
-              <li><a href="faq.html">Safety notes</a></li>
-              <li><a href="faq.html">Interactions</a></li>
-            </ul>
-          </div>
-          <div>
-            <h3>Company</h3>
-            <ul>
+              <li><a href="herbs.html">Herb library</a></li>
               <li><a href="story.html">Our story</a></li>
-              <li><a href="story.html">Batch testing</a></li>
-              <li><a href="#">Contact</a></li>
-            </ul>
-          </div>
-          <div>
-            <h3>Your region</h3>
-            <ul>
-              <li><a href="#">Ethiopia</a></li>
-              <li><a href="#">Kenya</a></li>
-              <li><a href="#">United Kingdom</a></li>
+              <li><a href="faq.html">Safety &amp; FAQ</a></li>
             </ul>
           </div>
         </div>
-      </div>
-      <div class="footer__mid">
-        <div class="callout callout--info" style="flex:1 1 340px">
-          <span class="callout__icon" aria-hidden="true">ℹ</span>
-          <div><p>Traditional remedies packed as foods and supplements. Not a substitute for
-            medical diagnosis or treatment.</p></div>
-        </div>
-        <a class="btn" href="shop.html">Shop the range <span class="arw" aria-hidden="true">&rarr;</span></a>
       </div>
       <div class="footer__legal">
-        <span>© <span data-year>2026</span> Medhane Nutrition. Packed in Addis Ababa.</span>
-        <nav aria-label="Legal">
-          <a href="#">Privacy</a><a href="#">Terms</a><a href="#">Cookie policy</a><a href="#">Accessibility</a>
-        </nav>
+        <span>© <span data-year>2026</span> Medhane Nutrition</span>
+        <span>Storefront concept · <a href="faq.html">Not medical advice</a></span>
       </div>
     </div>
   </div>

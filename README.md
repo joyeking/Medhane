@@ -21,7 +21,7 @@ from a supplied landing-page reference and extended across every page.
 
 | Route | Page | What it does |
 |---|---|---|
-| `/` | Landing | Hero, product-family tabs, oversized "how it's made", stats, ritual, bestsellers |
+| `/` | Landing | Illustrated ingredients, Four small rituals, and a Zinjible & Feto label guide |
 | `/blends.html` | Combinations | 9 blends, each with full composition, dosing and cautions |
 | `/herbs.html` | Herb library | 20 Ethiopian plants, filterable by use, with Latin names and cautions |
 | `/shop.html` | Shop | 9-pouch catalogue with filtering, sorting and a membership band |
@@ -59,30 +59,29 @@ marketing:
 
 ### Editorial stance
 
-The site separates **in vitro**, **in animal work**, and **recorded practice** rather than collapsing
-them into one claim, and every product carries a caution row. Home page testimonials are labelled
-illustrative, not verified reviews. Nothing here is medical advice.
+The site distinguishes **in vitro** findings, **animal work**, and **recorded practice**. Product
+descriptions include cautions. Nothing here is medical advice.
 
 ## Design
 
 Built as static HTML, CSS and JavaScript. No framework, no build step, no runtime dependency.
 
-The visual system was extracted from a supplied landing-page reference and applied consistently
-across every page:
+The six pages share a forest-green and warm-paper palette. All five primary destinations stay
+visible. On phones, the links move into a second row below the brand and shop action.
 
 | Token | Value | Role |
 |---|---|---|
-| `--paper` | `#f1eff7` | Soft lavender canvas |
-| `--ink` | `#18092e` | Deep purple-black, all display type |
-| `--lav` | `#a78bf5` | Primary lavender accent |
-| `--peri` | `#a8b4f7` | Periwinkle band |
+| `--paper` | `#f6f6ed` | Warm paper canvas |
+| `--ink` | `#143d32` | Forest green for headings, buttons, and navigation |
+| `--fern` | `#b7d59f` | Light green accent for tags and bands |
+| `--fern-deep` | `#285e45` | Emphasis and keyboard focus |
+| `--mint` | `#a8d2c7` | Mint bands and the first ritual |
 | `--honey` | `#f0b03c` | Ethiopian honey accent |
 
 Shape vocabulary is deliberately narrow — everything is a pill, a card, or a rounded band. Type is
 `Outfit` for display at −0.035em tracking and `Manrope` for reading. Structural patterns include
 floating pill navigation, tilted collage stacks with floating sticker chips, segmented pill tabs,
-rounded full-bleed colour bands with inset white cards, and oversized numerals in a pill-list stats
-block.
+rounded colour bands, and a single illustrated still life over an outline of the MD mark on the homepage.
 
 Layout and information-hierarchy patterns were informed by design references consulted for this
 project:
@@ -90,9 +89,16 @@ project:
 - **[bchiang7/v4](https://github.com/bchiang7/v4)** — compact label/value metadata rows, consistent
   visual identity, one clear primary action per card
 - **[adrianhajdin/portfolio](https://github.com/adrianhajdin/portfolio)** — bento composition,
-  testimonial card presentation, gentle hover feedback, responsive grids
+  gentle hover feedback and responsive grids
 
 These are design references only. No code, text or branding was copied.
+
+The homepage’s **Four small rituals** section takes its motion and editorial layout cues from
+[Card to Page Transition — Web UI Animation](https://pin.it/70OA97HQI). Each card’s color and
+illustration carry into a full-screen blend preview. Next moves through the four rituals with a
+color crossfade and returns to the first after the fourth. On narrow screens, the illustrated
+cards form a swipeable row. Reduced-motion users get an instant preview, and without JavaScript
+the cards link directly to their blend entries.
 
 ## Accessibility
 
@@ -115,6 +121,13 @@ node tools/verify.mjs .       # links, anchors, structure, a11y, CSS integrity
 `verify.mjs` checks local and cross-page links, same-page anchors, duplicate ids, data-hook
 integrity, CSS brace balance, undefined custom properties, block tag balance, `<dt>`/`<dd>` pairing,
 single-`h1`, SVG labelling, explicit button types, and heading-level order.
+
+## Client handoff
+
+This is a static storefront concept. The sample bag supports review and removal in the current
+browser tab; it does not place orders or take payments. Confirm product and health-related copy,
+batch-testing and sourcing claims, prices, delivery terms, and legal/contact details before a
+public commerce launch.
 
 ## Deployment
 

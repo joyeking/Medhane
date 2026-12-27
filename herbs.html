@@ -9,12 +9,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/app.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2318092e'/%3E%3Ctext x='16' y='22' font-family='Arial,sans-serif' font-size='15' font-weight='bold' fill='%23a78bf5' text-anchor='middle'%3EMD%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23143d32'/%3E%3Ctext x='16' y='22' font-family='Arial,sans-serif' font-size='15' font-weight='bold' fill='%23b7d59f' text-anchor='middle'%3EMD%3C/text%3E%3C/svg%3E">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="nav" data-nav data-open="false">
+<header class="nav">
   <a class="nav__brand" href="index.html">
     <span class="nav__mark" aria-hidden="true">MD</span>
     Medhane
@@ -27,9 +27,6 @@
     <a href="faq.html">FAQ</a>
   </nav>
   <a class="nav__cta" href="shop.html">Shop the range</a>
-  <button class="nav__burger" type="button" data-nav-burger aria-expanded="false" aria-label="Menu">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-  </button>
 </header>
 
 <main id="main">
@@ -41,10 +38,10 @@
           <nav class="trail" aria-label="Breadcrumb">
             <a href="index.html">Home</a> <span aria-hidden="true">/</span> <span>Herb library</span>
           </nav>
-          <h1 class="d1">The plants we actually buy</h1>
+          <h1 class="d1">The Ethiopian herb library</h1>
           <p class="lede mt-s">Twenty Ethiopian plants, each with the part used, the traditional use,
             the compounds that have been isolated, and the caution you should know before you buy it.
-            Filter by what you need it for.</p>
+            Browse by traditional use.</p>
         </div>
         <div>
           <dl class="meta">
@@ -78,7 +75,7 @@
         <!-- 1 -->
         <article class="card" data-tags="digestion tea nutrition" data-name="buna" style="--t1:#f6e3d8;--t2:#a9603a" data-reveal>
           <div class="card__top">
-            <span class="card__glyph" aria-hidden="true">☕</span>
+            <span class="card__glyph" aria-hidden="true"><svg viewBox="0 0 240 220" aria-hidden="true"><use href="assets/rituals.svg#jebena"/></svg></span>
             <span class="card__badge">Seed · roasted</span>
           </div>
           <div class="card__body">
@@ -102,7 +99,7 @@
         <!-- 2 -->
         <article class="card" data-tags="digestion respiratory nutrition" data-name="zinjible" style="--t1:#fdf0d6;--t2:#e0a52f" data-reveal>
           <div class="card__top">
-            <span class="card__glyph" aria-hidden="true">🫚</span>
+            <span class="card__glyph" aria-hidden="true"><svg viewBox="0 0 240 220" aria-hidden="true"><use href="assets/rituals.svg#ginger"/></svg></span>
             <span class="card__badge">Rhizome</span>
           </div>
           <div class="card__body">
@@ -112,7 +109,7 @@
               Ethiopia for stomachache and respiratory trouble, and masticated with <i>feto</i> for
               stomach disorders. Carminative — it relieves gas — and anti-nausea.</p>
             <div class="tags">
-              <span class="chip chip--lav">Acid</span><span class="chip">Respiratory</span>
+              <span class="chip chip--fern">Acid</span><span class="chip">Respiratory</span>
               <span class="chip chip--line">Whole rhizome</span>
             </div>
             <dl class="meta">
@@ -126,7 +123,7 @@
         <!-- 3 -->
         <article class="card" data-tags="nutrition" data-name="shiferaw" style="--t1:#e2f1e7;--t2:#4e9b6b" data-reveal>
           <div class="card__top">
-            <span class="card__glyph" aria-hidden="true">🌱</span>
+            <span class="card__glyph" aria-hidden="true"><svg viewBox="0 0 240 220" aria-hidden="true"><use href="assets/rituals.svg#moringa"/></svg></span>
             <span class="card__badge">Leaf powder</span>
           </div>
           <div class="card__body">
@@ -148,9 +145,9 @@
         </article>
 
         <!-- 4 -->
-        <article class="card" data-tags="bitters digestion nutrition" data-name="gesho" style="--t1:#efe4fa;--t2:#a78bf5" data-reveal>
+        <article class="card" data-tags="bitters digestion nutrition" data-name="gesho" style="--t1:#eef1d5;--t2:#b7d59f" data-reveal>
           <div class="card__top">
-            <span class="card__glyph" aria-hidden="true">🌿</span>
+            <span class="card__glyph" aria-hidden="true"><svg viewBox="0 0 240 220" aria-hidden="true"><use href="assets/rituals.svg#leaf"/></svg></span>
             <span class="card__badge">Leaf &amp; stem</span>
           </div>
           <div class="card__body">
@@ -160,7 +157,7 @@
               <i>tej</i> and <i>tella</i> — used for stomachache, diarrhoea, fever, joint pain and
               appetite. Leaf extract showed anti-biofilm activity up to 99.9% against three bacteria.</p>
             <div class="tags">
-              <span class="chip chip--lav">Bitters</span><span class="chip">Digestion</span>
+              <span class="chip chip--fern">Bitters</span><span class="chip">Digestion</span>
               <span class="chip chip--line">Grows near coffee</span>
             </div>
             <dl class="meta">
@@ -174,7 +171,7 @@
         <!-- 5 -->
         <article class="card" data-tags="digestion" data-name="feto" style="--t1:#e6f0d8;--t2:#8aa64b" data-reveal>
           <div class="card__top">
-            <span class="card__glyph" aria-hidden="true">🌾</span>
+            <span class="card__glyph" aria-hidden="true"><svg viewBox="0 0 240 220" aria-hidden="true"><use href="assets/rituals.svg#seeds"/></svg></span>
             <span class="card__badge">Seed</span>
           </div>
           <div class="card__body">
@@ -184,7 +181,7 @@
               internal worms in several recorded preparations, usually pounded with other herbs and
               taken with honey. Sharp, peppery, fast-acting.</p>
             <div class="tags">
-              <span class="chip chip--lav">Digestion</span><span class="chip chip--line">Seed</span>
+              <span class="chip chip--fern">Digestion</span><span class="chip chip--line">Seed</span>
             </div>
             <dl class="meta">
               <div class="meta__row"><dt>Part</dt><dd>Seed</dd></div>
@@ -195,9 +192,9 @@
         </article>
 
         <!-- 6 -->
-        <article class="card" data-tags="digestion" data-name="tenadam" style="--t1:#e9e6f7;--t2:#8f86c9" data-reveal>
+        <article class="card" data-tags="digestion" data-name="tenadam" style="--t1:#e7edd8;--t2:#709578" data-reveal>
           <div class="card__top">
-            <span class="card__glyph" aria-hidden="true">🌿</span>
+            <span class="card__glyph" aria-hidden="true"><svg viewBox="0 0 240 220" aria-hidden="true"><use href="assets/rituals.svg#leaf"/></svg></span>
             <span class="card__badge">Leaf juice</span>
           </div>
           <div class="card__body">
@@ -207,7 +204,7 @@
               water or honey and taken orally. Sits on the saucer at Addis coffee houses and gets
               stirred into the cup. Strong, aromatic, resinous.</p>
             <div class="tags">
-              <span class="chip chip--lav">Digestion</span><span class="chip chip--ink">Potent</span>
+              <span class="chip chip--fern">Digestion</span><span class="chip chip--ink">Potent</span>
             </div>
             <dl class="meta">
               <div class="meta__row"><dt>Part</dt><dd>Leaf, crushed to juice</dd></div>
@@ -220,7 +217,7 @@
         <!-- 7 -->
         <article class="card" data-tags="respiratory digestion" data-name="arit" style="--t1:#e4eee6;--t2:#6f9b7c" data-reveal>
           <div class="card__top">
-            <span class="card__glyph" aria-hidden="true">🌾</span>
+            <span class="card__glyph" aria-hidden="true"><svg viewBox="0 0 240 220" aria-hidden="true"><use href="assets/rituals.svg#leaf"/></svg></span>
             <span class="card__badge">Leaf &amp; root</span>
           </div>
           <div class="card__body">
@@ -241,9 +238,9 @@
         </article>
 
         <!-- 8 -->
-        <article class="card" data-tags="digestion nutrition" data-name="tikur-azmud" style="--t1:#e6e6f2;--t2:#6d6d94" data-reveal>
+        <article class="card" data-tags="digestion nutrition" data-name="tikur-azmud" style="--t1:#ece9da;--t2:#838264" data-reveal>
           <div class="card__top">
-            <span class="card__glyph" aria-hidden="true">⚫</span>
+            <span class="card__glyph" aria-hidden="true"><svg viewBox="0 0 240 220" aria-hidden="true"><use href="assets/rituals.svg#seeds"/></svg></span>
             <span class="card__badge">Seed</span>
           </div>
           <div class="card__body">
@@ -253,7 +250,7 @@
               phenolics, tannins, alkaloids, saponins, terpenoids, flavonoids and reducing sugars.
               Crushed and taken with honey; also stirred into coffee.</p>
             <div class="tags">
-              <span class="chip chip--lav">Digestion</span><span class="chip">Well studied</span>
+              <span class="chip chip--fern">Digestion</span><span class="chip">Well studied</span>
             </div>
             <dl class="meta">
               <div class="meta__row"><dt>Part</dt><dd>Seed, crushed</dd></div>
@@ -266,7 +263,7 @@
         <!-- 9 -->
         <article class="card" data-tags="bitters digestion respiratory" data-name="masos" style="--t1:#e2f0e6;--t2:#5f8f68" data-reveal>
           <div class="card__top">
-            <span class="card__glyph" aria-hidden="true">🍃</span>
+            <span class="card__glyph" aria-hidden="true"><svg viewBox="0 0 240 220" aria-hidden="true"><use href="assets/rituals.svg#leaf"/></svg></span>
             <span class="card__badge">Leaf · very bitter</span>
           </div>
           <div class="card__body">
@@ -276,7 +273,7 @@
               uses in ETM-DB — among the highest of any Ethiopian plant. Leaves are pounded, boiled
               and drunk with a cup of coffee for intestinal worms.</p>
             <div class="tags">
-              <span class="chip chip--lav">Bitters</span><span class="chip">Malaria</span>
+              <span class="chip chip--fern">Bitters</span><span class="chip">Malaria</span>
               <span class="chip">Digestion</span>
             </div>
             <dl class="meta">
@@ -290,7 +287,7 @@
         <!-- 10 -->
         <article class="card" data-tags="bitters digestion skin" data-name="bisana" style="--t1:#e9eddc;--t2:#87965a" data-reveal>
           <div class="card__top">
-            <span class="card__glyph" aria-hidden="true">🌳</span>
+            <span class="card__glyph" aria-hidden="true"><svg viewBox="0 0 240 220" aria-hidden="true"><use href="assets/rituals.svg#bark"/></svg></span>
             <span class="card__badge">Leaf &amp; bark</span>
           </div>
           <div class="card__body">
@@ -300,7 +297,7 @@
               uses — the highest figure of any Ethiopian species. Leaf decoction for malaria; root
               bark with butter for internal complaints.</p>
             <div class="tags">
-              <span class="chip chip--lav">Bitters</span><span class="chip">Malaria</span>
+              <span class="chip chip--fern">Bitters</span><span class="chip">Malaria</span>
             </div>
             <dl class="meta">
               <div class="meta__row"><dt>Part</dt><dd>Leaf; root bark (traditional)</dd></div>
@@ -313,7 +310,7 @@
         <!-- 11 -->
         <article class="card" data-tags="digestion" data-name="kosso" style="--t1:#f3e3e3;--t2:#b57a7a" data-reveal>
           <div class="card__top">
-            <span class="card__glyph" aria-hidden="true">🌺</span>
+            <span class="card__glyph" aria-hidden="true"><svg viewBox="0 0 240 220" aria-hidden="true"><use href="assets/rituals.svg#flower"/></svg></span>
             <span class="card__badge">Flower &amp; leaf</span>
           </div>
           <div class="card__body">
@@ -323,7 +320,7 @@
               fidelity-level plants in Ethiopian ethnobotany — 93.75% consistency of reported use,
               alongside <i>Zehneria scabra</i> at 95%.</p>
             <div class="tags">
-              <span class="chip chip--lav">Digestion</span><span class="chip chip--ink">93.75% FL</span>
+              <span class="chip chip--fern">Digestion</span><span class="chip chip--ink">93.75% FL</span>
             </div>
             <dl class="meta">
               <div class="meta__row"><dt>Part</dt><dd>Flower, leaf</dd></div>
@@ -334,9 +331,9 @@
         </article>
 
         <!-- 12 -->
-        <article class="card" data-tags="digestion" data-name="dokuma" style="--t1:#e2e9f2;--t2:#6d86a8" data-reveal>
+        <article class="card" data-tags="digestion" data-name="dokuma" style="--t1:#e2eee8;--t2:#6e9187" data-reveal>
           <div class="card__top">
-            <span class="card__glyph" aria-hidden="true">🌳</span>
+            <span class="card__glyph" aria-hidden="true"><svg viewBox="0 0 240 220" aria-hidden="true"><use href="assets/rituals.svg#leaf"/></svg></span>
             <span class="card__badge">Leaf</span>
           </div>
           <div class="card__body">
@@ -346,7 +343,7 @@
               in vitro against gastrointestinal pathogens — growth inhibition zones of 10–26 mm,
               with a minimum inhibitory concentration of 1.56 mg/mL against <i>Staphylococcus aureus</i>.</p>
             <div class="tags">
-              <span class="chip chip--lav">Digestion</span><span class="chip chip--leaf">Validated</span>
+              <span class="chip chip--fern">Digestion</span><span class="chip chip--leaf">Validated</span>
             </div>
             <dl class="meta">
               <div class="meta__row"><dt>Part</dt><dd>Leaf</dd></div>
@@ -359,7 +356,7 @@
         <!-- 13 -->
         <article class="card" data-tags="digestion" data-name="dedeho" style="--t1:#e8e8e2;--t2:#8d8d7a" data-reveal>
           <div class="card__top">
-            <span class="card__glyph" aria-hidden="true">🌿</span>
+            <span class="card__glyph" aria-hidden="true"><svg viewBox="0 0 240 220" aria-hidden="true"><use href="assets/rituals.svg#bark"/></svg></span>
             <span class="card__badge">Root</span>
           </div>
           <div class="card__body">
@@ -369,7 +366,7 @@
               and in ritual preparations for evil eye. A resinous, red-barked root from open
               montane bushland.</p>
             <div class="tags">
-              <span class="chip chip--lav">Heartburn</span><span class="chip chip--line">Root</span>
+              <span class="chip chip--fern">Heartburn</span><span class="chip chip--line">Root</span>
             </div>
             <dl class="meta">
               <div class="meta__row"><dt>Part</dt><dd>Root</dd></div>
@@ -382,7 +379,7 @@
         <!-- 14 -->
         <article class="card" data-tags="digestion nutrition" data-name="qurqura" style="--t1:#f7e6d9;--t2:#c08a5e" data-reveal>
           <div class="card__top">
-            <span class="card__glyph" aria-hidden="true">🫒</span>
+            <span class="card__glyph" aria-hidden="true"><svg viewBox="0 0 240 220" aria-hidden="true"><use href="assets/rituals.svg#fruit"/></svg></span>
             <span class="card__badge">Fruit</span>
           </div>
           <div class="card__body">
@@ -392,7 +389,7 @@
               dry riverbeds and field edges, and around home gardens. The fruit is eaten fresh or
               dried; the kernel is oily.</p>
             <div class="tags">
-              <span class="chip chip--lav">Digestion</span><span class="chip">Tonic</span>
+              <span class="chip chip--fern">Digestion</span><span class="chip">Tonic</span>
             </div>
             <dl class="meta">
               <div class="meta__row"><dt>Part</dt><dd>Fruit, kernel</dd></div>
@@ -405,7 +402,7 @@
         <!-- 15 -->
         <article class="card" data-tags="digestion respiratory" data-name="tosign" style="--t1:#e7eef0;--t2:#7fa1a8" data-reveal>
           <div class="card__top">
-            <span class="card__glyph" aria-hidden="true">🌿</span>
+            <span class="card__glyph" aria-hidden="true"><svg viewBox="0 0 240 220" aria-hidden="true"><use href="assets/rituals.svg#flower"/></svg></span>
             <span class="card__badge">Leaf</span>
           </div>
           <div class="card__body">
@@ -415,7 +412,7 @@
               used in the highlands for chest complaints and digestive trouble, often mixed into
               butter or meat broth.</p>
             <div class="tags">
-              <span class="chip chip--lav">Digestion</span><span class="chip">Respiratory</span>
+              <span class="chip chip--fern">Digestion</span><span class="chip">Respiratory</span>
             </div>
             <dl class="meta">
               <div class="meta__row"><dt>Part</dt><dd>Leaf</dd></div>
@@ -428,7 +425,7 @@
         <!-- 16 -->
         <article class="card" data-tags="digestion" data-name="ensilaal" style="--t1:#eaf2e2;--t2:#93b06a" data-reveal>
           <div class="card__top">
-            <span class="card__glyph" aria-hidden="true">🌾</span>
+            <span class="card__glyph" aria-hidden="true"><svg viewBox="0 0 240 220" aria-hidden="true"><use href="assets/rituals.svg#seeds"/></svg></span>
             <span class="card__badge">Seed &amp; root</span>
           </div>
           <div class="card__body">
@@ -438,7 +435,7 @@
               boiled or roasted roots are traditionally used for digestive trouble, colic and
               respiratory complaints. Sweet, anise-scented, gentle enough for children.</p>
             <div class="tags">
-              <span class="chip chip--lav">Digestion</span><span class="chip chip--leaf">Gentle</span>
+              <span class="chip chip--fern">Digestion</span><span class="chip chip--leaf">Gentle</span>
             </div>
             <dl class="meta">
               <div class="meta__row"><dt>Part</dt><dd>Seed and root</dd></div>
@@ -451,7 +448,7 @@
         <!-- 17 -->
         <article class="card" data-tags="respiratory digestion tea" data-name="nech-bahirzaf" style="--t1:#e3efe6;--t2:#6da07d" data-reveal>
           <div class="card__top">
-            <span class="card__glyph" aria-hidden="true">🍃</span>
+            <span class="card__glyph" aria-hidden="true"><svg viewBox="0 0 240 220" aria-hidden="true"><use href="assets/rituals.svg#leaf"/></svg></span>
             <span class="card__badge">Leaf</span>
           </div>
           <div class="card__body">
@@ -474,7 +471,7 @@
         <!-- 18 -->
         <article class="card" data-tags="digestion" data-name="limich" style="--t1:#eef0d9;--t2:#a6ab6b" data-reveal>
           <div class="card__top">
-            <span class="card__glyph" aria-hidden="true">🌿</span>
+            <span class="card__glyph" aria-hidden="true"><svg viewBox="0 0 240 220" aria-hidden="true"><use href="assets/rituals.svg#leaf"/></svg></span>
             <span class="card__badge">Root</span>
           </div>
           <div class="card__body">
@@ -483,7 +480,7 @@
             <p class="card__use"><b>For stomachache, by chewing the root.</b> Leaves are pounded with
               other plants for skin irritation. Grows in montane forest margins and secondary bushland.</p>
             <div class="tags">
-              <span class="chip chip--lav">Digestion</span><span class="chip chip--ink">Chewed</span>
+              <span class="chip chip--fern">Digestion</span><span class="chip chip--ink">Chewed</span>
             </div>
             <dl class="meta">
               <div class="meta__row"><dt>Part</dt><dd>Root (chewed), leaf (pounded)</dd></div>
@@ -494,9 +491,9 @@
         </article>
 
         <!-- 19 -->
-        <article class="card" data-tags="digestion" data-name="abalo" style="--t1:#e8e2f0;--t2:#8f7fb0" data-reveal>
+        <article class="card" data-tags="digestion" data-name="abalo" style="--t1:#e5eddf;--t2:#7c996d" data-reveal>
           <div class="card__top">
-            <span class="card__glyph" aria-hidden="true">🫐</span>
+            <span class="card__glyph" aria-hidden="true"><svg viewBox="0 0 240 220" aria-hidden="true"><use href="assets/rituals.svg#bark"/></svg></span>
             <span class="card__badge">Fruit powder</span>
           </div>
           <div class="card__body">
@@ -506,7 +503,7 @@
               honey and fermented for seven days, taken orally until it clears. One of the longest
               and most specific preparation instructions in the literature.</p>
             <div class="tags">
-              <span class="chip chip--lav">Digestion</span><span class="chip">Fermented</span>
+              <span class="chip chip--fern">Digestion</span><span class="chip">Fermented</span>
             </div>
             <dl class="meta">
               <div class="meta__row"><dt>Part</dt><dd>Fruit powder</dd></div>
@@ -519,7 +516,7 @@
         <!-- 20 -->
         <article class="card" data-tags="nutrition skin" data-name="enkoy" style="--t1:#f4e9dc;--t2:#b99670" data-reveal>
           <div class="card__top">
-            <span class="card__glyph" aria-hidden="true">🍈</span>
+            <span class="card__glyph" aria-hidden="true"><svg viewBox="0 0 240 220" aria-hidden="true"><use href="assets/rituals.svg#fruit"/></svg></span>
             <span class="card__badge">Fruit oil</span>
           </div>
           <div class="card__body">
@@ -541,12 +538,12 @@
 
       </div>
 
-      <p class="callout mt-l" hidden data-filter-empty style="background:var(--lav-wash);border-color:#d9cdf7">
+      <p class="callout mt-l" hidden data-filter-empty style="background:var(--fern-wash);border-color:#bdd2ad">
         No plants in that group yet. <a href="blends.html">See the combinations</a> instead.
       </p>
 
       <!-- Nutrition note band -->
-      <div class="band band--peri mt-l">
+      <div class="band band--mint mt-l">
         <div class="split">
           <div class="split__copy">
             <span class="chip chip--ink">የአመካር መሠረት — the nutrition side</span>
@@ -571,15 +568,15 @@
             <div class="media">
               <div class="stack">
                 <div class="stack__tile stack__tile--wide" style="--t1:#f6e3d8;--t2:#a9603a">
-                  <span class="stack__glyph" aria-hidden="true">🫓</span>
+                  <span class="stack__glyph" aria-hidden="true"><svg viewBox="0 0 240 220" aria-hidden="true"><use href="assets/rituals.svg#teff"/></svg></span>
                   <span class="stack__cap">Injera<small>The original teff delivery system</small></span>
                 </div>
                 <div class="stack__tile" style="--t1:#e2f1e7;--t2:#4e9b6b">
-                  <span class="stack__glyph" aria-hidden="true">🥬</span>
+                  <span class="stack__glyph" aria-hidden="true"><svg viewBox="0 0 240 220" aria-hidden="true"><use href="assets/rituals.svg#grain"/></svg></span>
                   <span class="stack__cap">Kurkufa<small>Moringa with maize &amp; sorghum</small></span>
                 </div>
-                <div class="stack__tile" style="--t1:#efe4fa;--t2:#a78bf5">
-                  <span class="stack__glyph" aria-hidden="true">🥜</span>
+                <div class="stack__tile" style="--t1:#eef1d5;--t2:#b7d59f">
+                  <span class="stack__glyph" aria-hidden="true"><svg viewBox="0 0 240 220" aria-hidden="true"><use href="assets/rituals.svg#seeds"/></svg></span>
                   <span class="stack__cap">Tahini<small>Sesame, ground</small></span>
                 </div>
               </div>
@@ -613,58 +610,31 @@
     <div class="footer__card">
       <div class="footer__top">
         <div>
-          <p class="footer__logo">Medhane<span>.</span><small>መዳሓን · MD</small></p>
-          <p class="lede mt-s">Ethiopian herbals and nutrition, measured properly. Packed in
-            Addis Ababa, tested every batch.</p>
+          <p class="footer__logo">Medhane<span>.</span><small lang="am">መዳሓን</small></p>
+          <p class="lede mt-s">An Ethiopian pantry of herbs, grains, and everyday pairings.</p>
         </div>
         <div class="footer__cols">
           <div>
-            <h3>Product</h3>
+            <h3>Explore</h3>
             <ul>
+              <li><a href="shop.html">Shop the range</a></li>
               <li><a href="blends.html">All blends</a></li>
-              <li><a href="shop.html">Shop</a></li>
-              <li><a href="herbs.html">Herb library</a></li>
+              <li><a href="index.html#rituals">Four small rituals</a></li>
             </ul>
           </div>
           <div>
             <h3>Learn</h3>
             <ul>
-              <li><a href="blends.html">Combinations</a></li>
-              <li><a href="faq.html">Safety notes</a></li>
-              <li><a href="faq.html">Interactions</a></li>
-            </ul>
-          </div>
-          <div>
-            <h3>Company</h3>
-            <ul>
+              <li><a href="herbs.html">Herb library</a></li>
               <li><a href="story.html">Our story</a></li>
-              <li><a href="story.html">Batch testing</a></li>
-              <li><a href="#">Contact</a></li>
-            </ul>
-          </div>
-          <div>
-            <h3>Your region</h3>
-            <ul>
-              <li><a href="#">Ethiopia</a></li>
-              <li><a href="#">Kenya</a></li>
-              <li><a href="#">United Kingdom</a></li>
+              <li><a href="faq.html">Safety &amp; FAQ</a></li>
             </ul>
           </div>
         </div>
-      </div>
-      <div class="footer__mid">
-        <div class="callout callout--info" style="flex:1 1 340px">
-          <span class="callout__icon" aria-hidden="true">ℹ</span>
-          <div><p>Traditional remedies packed as foods and supplements. Not a substitute for
-            medical diagnosis or treatment.</p></div>
-        </div>
-        <a class="btn" href="shop.html">Shop the range <span class="arw" aria-hidden="true">&rarr;</span></a>
       </div>
       <div class="footer__legal">
-        <span>© <span data-year>2026</span> Medhane Nutrition. Packed in Addis Ababa.</span>
-        <nav aria-label="Legal">
-          <a href="#">Privacy</a><a href="#">Terms</a><a href="#">Cookie policy</a><a href="#">Accessibility</a>
-        </nav>
+        <span>© <span data-year>2026</span> Medhane Nutrition</span>
+        <span>Storefront concept · <a href="faq.html">Not medical advice</a></span>
       </div>
     </div>
   </div>
